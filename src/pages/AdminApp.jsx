@@ -140,9 +140,22 @@ const StatCard = ({ title, value, sub, icon: Icon, colorClass, delay }) => (
 
 const Overview = () => (
   <div className="p-4 sm:p-10 max-w-7xl mx-auto">
-    <div className="mb-8 sm:mb-10">
-      <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Platform Overview</h1>
-      <p className="text-gray-500 text-lg">Real-time metrics and system health.</p>
+    <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+      <div>
+        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Platform Overview</h1>
+        <p className="text-gray-500 text-lg">Real-time metrics and system health.</p>
+      </div>
+      <button 
+        onClick={() => {
+          if (window.confirm("Are you sure you want to wipe the database? This will clear all local storage and log out all users.")) {
+            localStorage.clear();
+            window.location.href = '/';
+          }
+        }}
+        className="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-4 py-2 rounded-xl font-bold transition-colors text-sm"
+      >
+        Wipe Database (Reset All)
+      </button>
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 mb-8 sm:mb-10">

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Routes, Route, Link, useNavigate, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ShoppingBag, ChevronLeft, MapPin, Star, Clock, ArrowRight, CheckCircle2, Search, Filter } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ShoppingBag, ChevronLeft, MapPin, Star, Clock, ArrowRight, CheckCircle2, Search, Filter, ShieldCheck, X } from 'lucide-react';
 import { restaurants } from '../data/mockData';
 
 const FadeIn = ({ children, delay = 0 }) => (
@@ -281,13 +281,42 @@ const Tracking = () => (
 
 export default function CustomerApp() {
   const [cart, setCart] = useState([]);
+  const [toastMessage, setToastMessage] = useState(null);
 
-  const addToCart = (item) => setCart([...cart, item]);
+  const showToast = (message) => {
+    setToastMessage(message);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
+  const addToCart = (item) => {
+    setCart([...cart, item]);
+    showToast(`Added ${item.name} to cart`);
+  };
+
   const clearCart = () => setCart([]);
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-20">
+    <div className="min-h-screen bg-gray-50 font-sans">
       <Navbar cartCount={cart.length} />
+      
+      {/* Toast Notification */}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.3 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.5, transition: { duration: 0.2 } }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 font-medium border border-gray-800"
+          >
+            <CheckCircle2 className="w-5 h-5 text-green-400" />
+            {toastMessage}
+            <button onClick={() => setToastMessage(null)} className="ml-2 text-gray-400 hover:text-white transition">
+              <X className="w-4 h-4" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/restaurant/:id" element={<RestaurantMenu addToCart={addToCart} />} />
