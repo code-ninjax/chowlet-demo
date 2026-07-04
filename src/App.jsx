@@ -7,6 +7,8 @@ import CustomerApp from './pages/CustomerApp';
 import RiderApp from './pages/RiderApp';
 import RestaurantApp from './pages/RestaurantApp';
 import AdminApp from './pages/AdminApp';
+import AuthApp from './pages/AuthApp';
+import ProtectedRoute from './components/ProtectedRoute';
 
 const FadeIn = ({ children, delay = 0 }) => (
   <motion.div
@@ -44,8 +46,8 @@ function LandingPage() {
           </div>
           
           <div className="hidden md:flex items-center gap-4">
-            <Link to="/customer" className="text-gray-600 font-medium hover:text-gray-900 transition-colors">Log in</Link>
-            <Link to="/customer" className="bg-gray-900 hover:bg-black text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5">Order Now</Link>
+            <Link to="/auth" className="text-gray-600 font-medium hover:text-gray-900 transition-colors">Log in</Link>
+            <Link to="/auth" className="bg-gray-900 hover:bg-black text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5">Order Now</Link>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -73,8 +75,8 @@ function LandingPage() {
                 <Link to="/vendor" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-600 hover:text-brand-600">Vendors</Link>
                 <Link to="/admin" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-600 hover:text-brand-600">Admin</Link>
                 <div className="h-px bg-gray-100 my-2"></div>
-                <Link to="/customer" onClick={() => setIsMobileMenuOpen(false)} className="bg-gray-900 text-white text-center py-3 rounded-xl">Order Food Now</Link>
-                <Link to="/rider" onClick={() => setIsMobileMenuOpen(false)} className="bg-brand-50 text-brand-700 text-center py-3 rounded-xl border border-brand-100">Become a Rider</Link>
+                <Link to="/auth" onClick={() => setIsMobileMenuOpen(false)} className="bg-gray-900 text-white text-center py-3 rounded-xl">Order Food Now</Link>
+                <Link to="/auth" onClick={() => setIsMobileMenuOpen(false)} className="bg-brand-50 text-brand-700 text-center py-3 rounded-xl border border-brand-100">Become a Rider</Link>
               </div>
             </motion.div>
           )}
@@ -91,7 +93,7 @@ function LandingPage() {
             className="inline-flex items-center gap-2 bg-brand-50 text-brand-700 px-4 py-2 rounded-full font-medium text-sm mb-6 border border-brand-100"
           >
             <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-            Now live in Lagos, Nigeria
+            Now live in Rivers State, Nigeria
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
@@ -116,10 +118,10 @@ function LandingPage() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <Link to="/customer" className="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2 shadow-lg shadow-brand-500/25 transition-all hover:shadow-brand-500/40 hover:-translate-y-1">
+            <Link to="/auth" className="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2 shadow-lg shadow-brand-500/25 transition-all hover:shadow-brand-500/40 hover:-translate-y-1">
               <Utensils className="w-5 h-5" /> Get Food
             </Link>
-            <Link to="/rider" className="bg-white border-2 border-gray-200 hover:border-gray-900 text-gray-900 px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2 transition-all">
+            <Link to="/auth" className="bg-white border-2 border-gray-200 hover:border-gray-900 text-gray-900 px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2 transition-all">
               <Bike className="w-5 h-5" /> Become a Rider
             </Link>
           </motion.div>
@@ -254,7 +256,7 @@ function LandingPage() {
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 bg-brand-700/20 rounded-full blur-3xl"></div>
         
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Real Impact in Lagos</h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">Real Impact in Rivers State</h2>
           <p className="text-xl text-brand-100 mb-16 max-w-3xl mx-auto leading-relaxed">
             By cutting out predatory commission structures, we allow riders to earn a living wage and restaurants to keep their margins.
           </p>
@@ -344,7 +346,7 @@ function LandingPage() {
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
-          &copy; {new Date().getFullYear()} Chowlet Inc. Lagos, Nigeria.
+          &copy; {new Date().getFullYear()} Chowlet Inc. Rivers State, Nigeria. RSU
         </div>
       </footer>
     </div>
@@ -355,9 +357,24 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/auth/*" element={<AuthApp />} />
       <Route path="/customer/*" element={<CustomerApp />} />
-      <Route path="/rider/*" element={<RiderApp />} />
-      <Route path="/vendor/*" element={<RestaurantApp />} />
+      <Route
+        path="/rider/*"
+        element={
+          <ProtectedRoute role="rider">
+            <RiderApp />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/vendor/*"
+        element={
+          <ProtectedRoute role="vendor">
+            <RestaurantApp />
+          </ProtectedRoute>
+        }
+      />
       <Route path="/admin/*" element={<AdminApp />} />
     </Routes>
   );

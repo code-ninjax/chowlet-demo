@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LayoutDashboard, Users, Bike, DollarSign, AlertCircle, TrendingUp, Search, Bell, Activity, Store, Scale, PieChart, Menu, X } from 'lucide-react';
-import { adminStats, adminRiders, adminRecentActivity, adminVendors, adminDisputes, restaurantOrders } from '../data/mockData';
+import { LayoutDashboard, Users, Bike, DollarSign, AlertCircle, TrendingUp, Search, Bell, Activity, Store, Scale, PieChart, Menu, X, MoreVertical } from 'lucide-react';
+import { adminStats, adminRiders, adminRecentActivity, adminVendors, adminDisputes, restaurantOrders, adminCustomers } from '../data/mockData';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
 
 const FadeIn = ({ children, delay = 0 }) => (
@@ -389,6 +389,71 @@ const RidersManagement = () => (
   </div>
 );
 
+const CustomersManagement = () => (
+  <div className="p-4 sm:p-10 max-w-7xl mx-auto">
+    <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+      <div>
+        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Customer Management</h1>
+        <p className="text-gray-500 text-lg">View user profiles and lifetime value metrics.</p>
+      </div>
+      <div className="relative w-full sm:w-64">
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <input 
+          type="text" 
+          placeholder="Search customers..." 
+          className="w-full border border-gray-200 rounded-full pl-10 pr-4 py-2 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+        />
+      </div>
+    </div>
+    <div className="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse min-w-[700px]">
+          <thead>
+            <tr className="bg-gray-50 text-gray-500 text-sm border-b border-gray-100">
+              <th className="p-4 sm:p-6 font-bold uppercase tracking-wider">Customer</th>
+              <th className="p-4 sm:p-6 font-bold uppercase tracking-wider">Status</th>
+              <th className="p-4 sm:p-6 font-bold uppercase tracking-wider">Total Orders</th>
+              <th className="p-4 sm:p-6 font-bold uppercase tracking-wider">Lifetime Value</th>
+              <th className="p-4 sm:p-6 font-bold uppercase tracking-wider text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="text-sm">
+            {adminCustomers.map((customer) => (
+              <tr key={customer.id} className="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td className="p-4 sm:p-6 whitespace-nowrap">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold flex items-center justify-center">
+                      {customer.name.charAt(0)}
+                    </div>
+                    <div>
+                      <div className="font-bold text-gray-900 text-base">{customer.name}</div>
+                      <div className="text-xs text-gray-500 font-medium">{customer.email}</div>
+                    </div>
+                  </div>
+                </td>
+                <td className="p-4 sm:p-6 whitespace-nowrap">
+                  <span className={`px-3 py-1.5 rounded-full text-xs font-bold ${
+                    customer.status === 'Active' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
+                  }`}>
+                    {customer.status}
+                  </span>
+                </td>
+                <td className="p-4 sm:p-6 font-bold text-gray-900 whitespace-nowrap">{customer.totalOrders}</td>
+                <td className="p-4 sm:p-6 font-bold text-gray-900 whitespace-nowrap">₦{customer.ltv.toLocaleString()}</td>
+                <td className="p-4 sm:p-6 text-right whitespace-nowrap">
+                  <button className="text-gray-400 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-100 transition">
+                    <MoreVertical className="w-5 h-5" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+);
+
 export default function AdminApp() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -407,7 +472,7 @@ export default function AdminApp() {
             <Route path="/disputes" element={<Disputes />} />
             <Route path="/vendors" element={<Vendors />} />
             <Route path="/riders" element={<RidersManagement />} />
-            <Route path="/users" element={<div className="p-4 sm:p-10 font-bold text-2xl">Customers List (WIP)</div>} />
+            <Route path="/users" element={<CustomersManagement />} />
           </Routes>
         </div>
       </div>

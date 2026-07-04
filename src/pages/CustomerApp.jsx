@@ -25,7 +25,7 @@ const Navbar = ({ cartCount }) => (
         </Link>
         <div className="hidden lg:flex items-center gap-2 text-sm font-medium text-gray-600 bg-gray-50 px-4 py-2 rounded-full border border-gray-200">
           <MapPin className="w-4 h-4 text-brand-500" />
-          <span>Delivering to: Lekki Phase 1, Lagos</span>
+          <span>Delivering to: GRA Phase 2, Port Harcourt</span>
         </div>
       </div>
       

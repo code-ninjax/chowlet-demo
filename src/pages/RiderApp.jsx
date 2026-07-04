@@ -1,8 +1,9 @@
 import React from 'react';
 import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, Clock, ShieldAlert, Wallet, CheckCircle, ChevronRight, Activity, TrendingUp, Navigation, AlertTriangle, Phone, Hourglass } from 'lucide-react';
+import { MapPin, Clock, ShieldAlert, Wallet, CheckCircle, ChevronRight, Activity, TrendingUp, Navigation, AlertTriangle, Phone, Hourglass, LogOut } from 'lucide-react';
 import { riderJobs, riderEarnings } from '../data/mockData';
+import { useAuth } from '../context/AuthContext';
 
 const FadeIn = ({ children, delay = 0 }) => (
   <motion.div
@@ -14,24 +15,42 @@ const FadeIn = ({ children, delay = 0 }) => (
   </motion.div>
 );
 
-const Navbar = () => (
+const Navbar = () => {
+  const { currentUser, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/auth');
+  };
+
+  return (
   <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-4 sm:px-6 py-4">
     <div className="max-w-7xl mx-auto flex items-center justify-between">
       <Link to="/" className="text-2xl font-bold text-gray-900 flex items-center gap-2 tracking-tight" title="Back to Landing Page">
         <span className="bg-gray-900 text-white w-8 h-8 flex items-center justify-center rounded-lg text-sm">R</span> Chowlet
       </Link>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <div className="hidden sm:flex items-center gap-2 text-sm font-semibold text-green-700 bg-green-50 border border-green-200 px-4 py-2 rounded-full shadow-sm">
           <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
           Online & Looking for Orders
         </div>
-        <div className="w-10 h-10 bg-gray-200 rounded-full border-2 border-white shadow-sm overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100&auto=format&fit=crop" className="w-full h-full object-cover" />
-        </div>
+        {currentUser && (
+          <span className="hidden md:block text-sm font-bold text-gray-700">{currentUser.name}</span>
+        )}
+        <button
+          onClick={handleLogout}
+          title="Logout"
+          className="flex items-center gap-2 text-sm font-bold text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-2 rounded-full transition-colors"
+        >
+          <LogOut className="w-4 h-4" />
+          <span className="hidden sm:inline">Logout</span>
+        </button>
       </div>
     </div>
   </nav>
-);
+  );
+};
 
 const SidebarNav = () => {
   const location = useLocation();

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Store, Bell, CheckCircle, Clock, CheckCircle2, ChevronRight, Menu, X, Activity, BarChart3, Settings, Edit, Power, Calendar, BellRing, Lock, TrendingUp } from 'lucide-react';
+import { Store, Bell, CheckCircle, Clock, CheckCircle2, ChevronRight, Menu, X, Activity, BarChart3, Settings, Edit, Power, Calendar, BellRing, Lock, TrendingUp, LogOut } from 'lucide-react';
 import { restaurantOrders, restaurants } from '../data/mockData';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { useAuth } from '../context/AuthContext';
 
 const FadeIn = ({ children, delay = 0 }) => (
   <motion.div
@@ -15,20 +16,37 @@ const FadeIn = ({ children, delay = 0 }) => (
   </motion.div>
 );
 
-const Navbar = ({ toggleMobileMenu, isMobileMenuOpen }) => (
+const Navbar = ({ toggleMobileMenu, isMobileMenuOpen }) => {
+  const { currentUser, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/auth');
+  };
+
+  return (
   <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 px-4 sm:px-6 py-4">
     <div className="max-w-7xl mx-auto flex items-center justify-between">
       <Link to="/" className="text-2xl font-bold text-gray-900 flex items-center gap-2 tracking-tight" title="Back to Landing Page">
         <span className="bg-brand-600 text-white w-8 h-8 flex items-center justify-center rounded-lg text-sm">V</span> Chowlet
       </Link>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <div className="hidden sm:flex items-center gap-2 text-sm font-semibold text-gray-700 bg-gray-50 border border-gray-200 px-4 py-2 rounded-full shadow-sm">
           <Store className="w-4 h-4 text-brand-600" />
-          Iya Eba (Lekki)
+          {currentUser?.name || 'Iya Eba (Port Harcourt)'}
         </div>
         <button className="relative p-2 text-gray-400 hover:bg-gray-100 rounded-full transition">
           <Bell className="w-6 h-6 text-gray-600" />
           <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-brand-500 rounded-full border-2 border-white animate-pulse"></span>
+        </button>
+        <button
+          onClick={handleLogout}
+          title="Logout"
+          className="flex items-center gap-2 text-sm font-bold text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-2 rounded-full transition-colors"
+        >
+          <LogOut className="w-4 h-4" />
+          <span className="hidden sm:inline">Logout</span>
         </button>
         <button className="lg:hidden p-2 text-gray-600" onClick={toggleMobileMenu}>
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -36,7 +54,8 @@ const Navbar = ({ toggleMobileMenu, isMobileMenuOpen }) => (
       </div>
     </div>
   </nav>
-);
+  );
+};
 
 const SidebarNav = ({ isMobileMenuOpen, closeMobileMenu }) => {
   const location = useLocation();
@@ -342,7 +361,10 @@ const VendorAnalytics = () => (
   </div>
 );
 
-const StoreSettings = () => (
+const StoreSettings = () => {
+  const [storeOpen, setStoreOpen] = useState(true);
+
+  return (
   <div className="p-4 lg:p-10 max-w-3xl mx-auto">
     <div className="mb-10">
       <h1 className="text-3xl font-bold text-gray-900 tracking-tight mb-2">Store Settings</h1>
@@ -358,10 +380,14 @@ const StoreSettings = () => (
             <p className="text-gray-500 text-sm">Temporarily pause incoming orders if you are too busy.</p>
           </div>
         </div>
-        <div className="relative inline-block w-14 align-middle select-none transition duration-200 ease-in">
-          <input type="checkbox" name="toggle" id="toggle" defaultChecked className="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer translate-x-8 right-0 border-green-500" />
-          <label htmlFor="toggle" className="toggle-label block overflow-hidden h-6 rounded-full bg-green-500 cursor-pointer"></label>
-        </div>
+        <button 
+          onClick={() => setStoreOpen(!storeOpen)}
+          className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors duration-300 focus:outline-none ${storeOpen ? 'bg-green-500' : 'bg-gray-300'}`}
+        >
+          <span 
+            className={`inline-block h-6 w-6 transform rounded-full bg-white shadow-sm transition-transform duration-300 ${storeOpen ? 'translate-x-7' : 'translate-x-1'}`}
+          />
+        </button>
       </div>
 
       <div className="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm">
@@ -397,7 +423,8 @@ const StoreSettings = () => (
       </div>
     </div>
   </div>
-);
+  );
+};
 
 export default function RestaurantApp() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

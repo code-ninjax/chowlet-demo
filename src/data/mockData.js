@@ -1,14 +1,14 @@
-// Nigerian (Lagos) specific mock data for the Chowlet prototype
+// Nigerian (Rivers State) specific mock data for the Chowlet prototype
 
 export const restaurants = [
   {
     id: 1,
-    name: "Iya Eba (Lekki Phase 1)",
+    name: "Iya Eba (GRA Phase 2)",
     rating: 4.8,
     deliveryFee: 1500,
     deliveryTime: "30-45 min",
     category: "Local Cuisine",
-    image: "https://images.unsplash.com/photo-1594222045664-5264871e8886?q=80&w=600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=600&auto=format&fit=crop",
     menu: [
       { id: 101, name: "Amala & Ewedu with Assorted Meat", price: 4500, description: "Hot Amala with ewedu, gbegiri, and 3 pieces of assorted meat." },
       { id: 102, name: "Pounded Yam & Egusi Soup", price: 5000, description: "Smooth pounded yam with rich egusi soup and goat meat." },
@@ -22,7 +22,7 @@ export const restaurants = [
     deliveryFee: 1000,
     deliveryTime: "20-30 min",
     category: "Fast Food",
-    image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
     menu: [
       { id: 201, name: "Refuel Max Meal", price: 3200, description: "Fried rice, spicy fried chicken, and a pet drink." },
       { id: 202, name: "Spicy Fried Chicken (3pcs)", price: 4000, description: "Three pieces of our signature spicy fried chicken." },
@@ -35,7 +35,7 @@ export const restaurants = [
     deliveryFee: 1200,
     deliveryTime: "35-50 min",
     category: "African/Continental",
-    image: "https://images.unsplash.com/photo-1512152272829-e3139592d56f?q=80&w=600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop",
     menu: [
       { id: 301, name: "Special Fried Rice", price: 2800, description: "Special fried rice loaded with veggies and liver chunks." },
       { id: 302, name: "Asun (Spicy Grilled Goat Meat)", price: 5500, description: "Very spicy grilled goat meat tossed in peppers." },
@@ -46,9 +46,9 @@ export const restaurants = [
 export const riderJobs = [
   {
     id: "JOB-9021",
-    restaurantName: "Iya Eba (Lekki Phase 1)",
-    pickupAddress: "14 Admiralty Way, Lekki",
-    dropoffAddress: "Block 10, 1004 Estate, VI",
+    restaurantName: "Iya Eba (GRA Phase 2)",
+    pickupAddress: "14 Peter Odili Road, Trans Amadi",
+    dropoffAddress: "Block 10, RSU Campus",
     distanceStr: "4.2 km",
     estTime: "18 mins",
     // Full Pay Breakdown (The transparency feature)
@@ -64,8 +64,8 @@ export const riderJobs = [
   {
     id: "JOB-9022",
     restaurantName: "Chicken Republic Mock",
-    pickupAddress: "Ajose Adeogun, VI",
-    dropoffAddress: "Ozumba Mbadiwe Ave, VI",
+    pickupAddress: "Ada George Road",
+    dropoffAddress: "Aba Road",
     distanceStr: "1.5 km",
     estTime: "8 mins",
     payBreakdown: {
@@ -134,7 +134,7 @@ export const adminRecentActivity = [
 ];
 
 export const adminVendors = [
-  { id: "V-01", name: "Iya Eba (Lekki)", status: "Active", commission: "15%", totalOrders: 1420 },
+  { id: "V-01", name: "Iya Eba (Port Harcourt)", status: "Active", commission: "15%", totalOrders: 1420 },
   { id: "V-02", name: "Chicken Republic Mock", status: "Active", commission: "12%", totalOrders: 3500 },
   { id: "V-03", name: "The Place Restaurant", status: "Inactive", commission: "15%", totalOrders: 890 },
 ];
@@ -142,4 +142,11 @@ export const adminVendors = [
 export const adminDisputes = [
   { id: "D-991", orderId: "ORD-5501", customer: "Toluwani A.", rider: "Samuel O.", reason: "Missing Item", status: "Open", date: "Today, 1:45 PM" },
   { id: "D-992", orderId: "ORD-5322", customer: "Chinedu M.", rider: "Chuks I.", reason: "Never Delivered", status: "Resolved", date: "Yesterday" },
+];
+
+export const adminCustomers = [
+  { id: "C-001", name: "Toluwani A.", email: "toluwani@example.com", totalOrders: 42, ltv: 350000, status: "Active" },
+  { id: "C-002", name: "Amaka J.", email: "amaka.j@example.com", totalOrders: 18, ltv: 125000, status: "Active" },
+  { id: "C-003", name: "Chinedu M.", email: "chinedum99@example.com", totalOrders: 5, ltv: 22000, status: "Active" },
+  { id: "C-004", name: "David E.", email: "davide@example.com", totalOrders: 0, ltv: 0, status: "Suspended" },
 ];
